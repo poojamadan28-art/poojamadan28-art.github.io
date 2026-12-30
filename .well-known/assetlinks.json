@@ -1,8 +1,26 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.swarnautilityapps.reelnest",
-    "sha256_cert_fingerprints": ["14:A5:8E:44:88:82:8E:4D:07:9C:72:73:55:EE:8B:89:8F:8E:92:F7:EC:B0:B7:74:F7:4E:AF:25:45:80:98:9D"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.swarnautilityapps.reelnest",
+      "sha256_cert_fingerprints": [
+        "14:A5:8E:44:88:82:8E:4D:07:9C:72:73:55:EE:8B:89:8F:8E:92:F7:EC:B0:B7:74:F7:4E:AF:25:45:80:98:9D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.swarnautilityapps.playpack",
+      "sha256_cert_fingerprints": [
+        "54:33:A1:EA:49:D5:4E:18:A1:6E:BB:1A:CF:1E:B2:53:A3:DB:F6:51:54:6A:BD:E6:F8:46:30:E9:2A:A9:AF:4B"
+      ]
+    }
   }
-}]
+]
