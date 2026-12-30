@@ -22,5 +22,17 @@
         "54:33:A1:EA:49:D5:4E:18:A1:6E:BB:1A:CF:1E:B2:53:A3:DB:F6:51:54:6A:BD:E6:F8:46:30:E9:2A:A9:AF:4B"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.swarnautilityapps.tambola",
+      "sha256_cert_fingerprints": [
+        "3E:FC:47:66:6C:9C:F0:24:8D:4B:E9:48:44:65:91:6A:8D:DB:F7:B8:EE:BF:9A:2F:D0:B5:BB:D2:56:57:F6:D8"
+      ]
+    }
   }
 ]
