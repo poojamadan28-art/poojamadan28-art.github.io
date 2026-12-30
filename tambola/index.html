@@ -5,48 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Join my Tambola game</title>
 <meta property="og:title" content="Join my Tambola game">
-<meta property="og:description" content="Tap to open the room in the Tambola app.">
+<meta property="og:description" content="Tap to enter my room in Tambola.">
+<meta property="og:image" content="https://poojamadan28-art.github.io/tambola/icon.png">
+<link rel="icon" href="icon.png">
 <style>
   :root { color-scheme: light }
   * { box-sizing: border-box }
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #f5ebdc; color: #4a2c16; font: 18px/1.45 system-ui, sans-serif }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #faeed3; color: #4a2c16; font: 18px/1.45 system-ui, sans-serif }
   main { width: 100%; max-width: 400px; text-align: center }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 20px }
-  .frame { background: #cf9c61; border-radius: 20px; padding: 10px; box-shadow: 0 4px 10px #4a2c1640 }
-  .card { background: #fffdf8; border-radius: 12px; padding: 20px }
-  #code { font-size: 42px; font-weight: 700; letter-spacing: 4px; user-select: all }
-  a.button { display: block; margin: 20px 0 12px; padding: 17px; border-radius: 16px; background: #2f6b4f; color: #fff; font-size: 21px; font-weight: 700; text-decoration: none }
-  a.button:focus-visible { outline: 3px solid #4a2c16; outline-offset: 3px }
-  p { margin: 8px 0 }
+  img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 4px 10px #4a2c1640 }
+  .app { margin: 8px 0 0; font-size: 17px }
+  h1 { font-size: 29px; line-height: 1.2; margin: 4px 0 18px }
+  .frame { background: #d3924f; border-radius: 20px; padding: 10px; box-shadow: 0 4px 10px #4a2c1640 }
+  .card { background: #fffdf8; border-radius: 12px; padding: 18px 16px }
+  #code { direction: ltr; font-size: 40px; font-weight: 700; letter-spacing: 4px; line-height: 1.2; margin-bottom: 16px; user-select: all }
+  a { display: block; padding: 15px; border-radius: 16px; font-size: 20px; font-weight: 700; text-decoration: none }
+  .main { background: #a6490c; color: #fff }
+  .side { background: #ebc083; color: #4a2c16; margin-top: 6px }
+  a:focus-visible { outline: 3px solid #4a2c16; outline-offset: 3px }
+  p { margin: 18px 0 0 }
+  .small { font-size: 15px; margin-top: 10px }
   [hidden] { display: none !important }
 </style>
 </head>
 <body>
 <main>
-  <section id="room" hidden>
-    <h1>Join my Tambola game</h1>
-    <div class="frame"><div class="card">Room code<div id="code"></div></div></div>
-    <a class="button" id="open" href="#">Open Tambola</a>
-    <p>Nothing opened? Open the Tambola app, tap Join a game and type the code.</p>
-  </section>
-  <section id="none">
-    <h1>This invitation has no room code</h1>
-    <p>Ask the admin to send it again.</p>
-  </section>
+  <img src="icon.png" alt="" width="96" height="96">
+  <p class="app">Tambola</p>
+  <h1 data-t="title">Come and play with me!</h1>
+  <div class="frame"><div class="card">
+    <section id="room" hidden>
+      <div data-t="code">Room code</div>
+      <div id="code"></div>
+      <div id="android">
+        <a class="main" id="join" href="#" data-t="join">Join game</a>
+        <p data-t="yet">No app yet?</p>
+        <a class="side" id="install" href="#" data-t="install">Install free</a>
+        <p class="small" data-t="after">After installing, open the game and you are in the room.</p>
+      </div>
+      <p id="other" data-t="other" hidden>The game is for Android phones. Open this link there.</p>
+    </section>
+    <section id="none" data-t="none">This invitation has no room code. Ask your friend to send it again.</section>
+  </div></div>
 </main>
 <script>
+  var TEXTS = {"en": {"title": "Come and play with me!", "code": "Room code", "join": "Join game", "yet": "No app yet?", "install": "Install free", "after": "After installing, open the game and you are in the room.", "none": "This invitation has no room code. Ask your friend to send it again.", "other": "The game is for Android phones. Open this link there."}, "ar": {"title": "تعال نلعب معًا!", "code": "رمز الغرفة", "join": "انضم إلى اللعبة", "yet": "ليس لديك التطبيق؟", "install": "تثبيت مجاني", "after": "بعد التثبيت افتح اللعبة وستكون في الغرفة.", "none": "لا تحتوي هذه الدعوة على رمز غرفة. اطلب من صديقك إرسالها مرة أخرى.", "other": "اللعبة لهواتف أندرويد. افتح هذا الرابط هناك."}, "bn": {"title": "আমার সঙ্গে খেলো!", "code": "রুমের কোড", "join": "খেলায় যোগ দিন", "yet": "অ্যাপ নেই?", "install": "ফ্রি ইনস্টল করুন", "after": "ইনস্টল করে গেমটি খুললেই আপনি রুমে।", "none": "এই আমন্ত্রণে রুমের কোড নেই। বন্ধুকে আবার পাঠাতে বলুন।", "other": "গেমটি অ্যান্ড্রয়েড ফোনের জন্য। লিংকটি সেখানে খুলুন।"}, "cs": {"title": "Pojď si se mnou zahrát!", "code": "Kód místnosti", "join": "Připojit se", "yet": "Ještě nemáte aplikaci?", "install": "Nainstalovat zdarma", "after": "Po instalaci hru otevřete a jste v místnosti.", "none": "V pozvánce chybí kód místnosti. Požádejte o nové odeslání.", "other": "Hra je pro telefony s Androidem. Otevřete odkaz tam."}, "de": {"title": "Spiel mit mir!", "code": "Raumcode", "join": "Mitspielen", "yet": "Noch keine App?", "install": "Kostenlos installieren", "after": "Nach dem Installieren das Spiel öffnen, schon bist du im Raum.", "none": "In dieser Einladung fehlt der Raumcode. Bitte sie dir noch einmal schicken lassen.", "other": "Das Spiel gibt es für Android. Öffne den Link dort."}, "es": {"title": "¡Ven a jugar conmigo!", "code": "Código de la sala", "join": "Entrar", "yet": "¿Aún no tienes la app?", "install": "Instalar gratis", "after": "Después de instalar, abre el juego y ya estás en la sala.", "none": "Esta invitación no tiene código de sala. Pide que te la envíen otra vez.", "other": "El juego es para teléfonos Android. Abre el enlace allí."}, "fr": {"title": "Viens jouer avec moi !", "code": "Code du salon", "join": "Rejoindre", "yet": "Pas encore l'appli ?", "install": "Installer gratuitement", "after": "Après l'installation, ouvrez le jeu et vous êtes dans le salon.", "none": "Cette invitation n'a pas de code. Demandez à votre ami de la renvoyer.", "other": "Le jeu est pour les téléphones Android. Ouvrez ce lien là-bas."}, "hi": {"title": "मेरे साथ खेलो!", "code": "रूम कोड", "join": "गेम में जुड़ें", "yet": "अभी ऐप नहीं है?", "install": "मुफ़्त इंस्टॉल करें", "after": "इंस्टॉल करके गेम खोलें, आप सीधे रूम में होंगे।", "none": "इस न्योते में रूम कोड नहीं है। दोस्त से दोबारा भेजने को कहें।", "other": "यह गेम एंड्रॉइड फ़ोन के लिए है। लिंक वहाँ खोलें।"}, "hu": {"title": "Gyere, játssz velem!", "code": "Szobakód", "join": "Belépés", "yet": "Még nincs meg az app?", "install": "Ingyenes telepítés", "after": "Telepítés után nyisd meg a játékot, és a szobában vagy.", "none": "Ebben a meghívóban nincs szobakód. Kérd meg a barátodat, hogy küldje el újra.", "other": "A játék Android telefonokra való. Ott nyisd meg a linket."}, "id": {"title": "Ayo main denganku!", "code": "Kode ruangan", "join": "Ikut main", "yet": "Belum punya aplikasinya?", "install": "Instal gratis", "after": "Setelah diinstal, buka gimnya dan kamu langsung di ruangan.", "none": "Undangan ini tidak punya kode ruangan. Minta temanmu mengirim lagi.", "other": "Gim ini untuk ponsel Android. Buka tautannya di sana."}, "it": {"title": "Vieni a giocare con me!", "code": "Codice della stanza", "join": "Entra", "yet": "Non hai ancora l'app?", "install": "Installa gratis", "after": "Dopo l'installazione apri il gioco e sei nella stanza.", "none": "In questo invito manca il codice della stanza. Chiedi di rimandarlo.", "other": "Il gioco è per telefoni Android. Apri il link lì."}, "ja": {"title": "いっしょに遊ぼう！", "code": "ルームコード", "join": "参加する", "yet": "アプリがまだない？", "install": "無料でインストール", "after": "インストール後にゲームを開くと、そのまま部屋に入れます。", "none": "この招待にはルームコードがありません。もう一度送ってもらってください。", "other": "このゲームはAndroidスマホ用です。そちらでリンクを開いてください。"}, "ko": {"title": "나랑 같이 하자!", "code": "방 코드", "join": "참가하기", "yet": "아직 앱이 없나요?", "install": "무료로 설치", "after": "설치한 뒤 게임을 열면 바로 방에 들어가요.", "none": "이 초대에는 방 코드가 없어요. 친구에게 다시 보내 달라고 하세요.", "other": "안드로이드 휴대폰용 게임이에요. 거기서 링크를 열어 주세요."}, "mr": {"title": "माझ्यासोबत खेळ!", "code": "रूम कोड", "join": "गेममध्ये या", "yet": "अजून ॲप नाही?", "install": "मोफत इंस्टॉल करा", "after": "इंस्टॉल करून गेम उघडा, तुम्ही थेट रूममध्ये असाल.", "none": "या आमंत्रणात रूम कोड नाही. मित्राला पुन्हा पाठवायला सांगा.", "other": "हा गेम अँड्रॉइड फोनसाठी आहे. लिंक तिथे उघडा."}, "nl": {"title": "Speel met mij!", "code": "Kamercode", "join": "Meedoen", "yet": "Nog geen app?", "install": "Gratis installeren", "after": "Open het spel na het installeren en je bent in de kamer.", "none": "In deze uitnodiging staat geen kamercode. Vraag je vriend om hem opnieuw te sturen.", "other": "Het spel is voor Android-telefoons. Open de link daar."}, "pl": {"title": "Zagraj ze mną!", "code": "Kod pokoju", "join": "Dołącz", "yet": "Nie masz jeszcze aplikacji?", "install": "Zainstaluj za darmo", "after": "Po instalacji otwórz grę i jesteś w pokoju.", "none": "W tym zaproszeniu nie ma kodu pokoju. Poproś o ponowne wysłanie.", "other": "Gra jest na telefony z Androidem. Otwórz tam ten link."}, "pt": {"title": "Vem jogar comigo!", "code": "Código da sala", "join": "Entrar no jogo", "yet": "Ainda não tem o app?", "install": "Instalar grátis", "after": "Depois de instalar, abra o jogo e você já está na sala.", "none": "Este convite não tem o código da sala. Peça para enviarem de novo.", "other": "O jogo é para celulares Android. Abra o link lá."}, "ro": {"title": "Hai să jucăm!", "code": "Codul camerei", "join": "Intră în joc", "yet": "Nu ai încă aplicația?", "install": "Instalează gratuit", "after": "După instalare deschide jocul și ești în cameră.", "none": "Invitația nu are codul camerei. Cere să fie trimisă din nou.", "other": "Jocul este pentru telefoane Android. Deschide linkul acolo."}, "ru": {"title": "Сыграем вместе!", "code": "Код комнаты", "join": "Войти в игру", "yet": "Ещё нет приложения?", "install": "Установить бесплатно", "after": "После установки откройте игру, и вы в комнате.", "none": "В приглашении нет кода комнаты. Попросите прислать его ещё раз.", "other": "Игра для телефонов Android. Откройте ссылку там."}, "ta": {"title": "என்னுடன் விளையாட வா!", "code": "அறை குறியீடு", "join": "ஆட்டத்தில் சேர்", "yet": "ஆப் இன்னும் இல்லையா?", "install": "இலவசமாக நிறுவு", "after": "நிறுவிய பிறகு கேமைத் திறந்தால் நேராக அறையில் இருப்பீர்கள்.", "none": "இந்த அழைப்பில் அறை குறியீடு இல்லை. மீண்டும் அனுப்பச் சொல்லுங்கள்.", "other": "இந்த கேம் ஆண்ட்ராய்டு போன்களுக்கானது. இணைப்பை அங்கே திறக்கவும்."}, "te": {"title": "నాతో ఆడు!", "code": "గది కోడ్", "join": "ఆటలో చేరండి", "yet": "యాప్ ఇంకా లేదా?", "install": "ఉచితంగా ఇన్‌స్టాల్ చేయండి", "after": "ఇన్‌స్టాల్ చేసి గేమ్ తెరిస్తే నేరుగా గదిలో ఉంటారు.", "none": "ఈ ఆహ్వానంలో గది కోడ్ లేదు. మళ్ళీ పంపమని అడగండి.", "other": "ఈ గేమ్ ఆండ్రాయిడ్ ఫోన్‌ల కోసం. లింక్‌ను అక్కడ తెరవండి."}, "th": {"title": "มาเล่นกับฉันสิ!", "code": "รหัสห้อง", "join": "เข้าเกม", "yet": "ยังไม่มีแอป?", "install": "ติดตั้งฟรี", "after": "ติดตั้งแล้วเปิดเกม คุณจะอยู่ในห้องทันที", "none": "คำเชิญนี้ไม่มีรหัสห้อง ขอให้เพื่อนส่งมาใหม่", "other": "เกมนี้สำหรับโทรศัพท์ Android เปิดลิงก์ที่นั่น"}, "tr": {"title": "Gel, benimle oyna!", "code": "Oda kodu", "join": "Oyuna katıl", "yet": "Uygulama yok mu?", "install": "Ücretsiz yükle", "after": "Yükledikten sonra oyunu aç, hemen odadasın.", "none": "Bu davette oda kodu yok. Arkadaşından yeniden göndermesini iste.", "other": "Oyun Android telefonlar için. Bağlantıyı orada aç."}, "uk": {"title": "Зіграймо разом!", "code": "Код кімнати", "join": "Увійти в гру", "yet": "Ще немає застосунку?", "install": "Встановити безкоштовно", "after": "Після встановлення відкрийте гру, і ви в кімнаті.", "none": "У запрошенні немає коду кімнати. Попросіть надіслати його ще раз.", "other": "Гра для телефонів Android. Відкрийте посилання там."}, "vi": {"title": "Chơi với mình nhé!", "code": "Mã phòng", "join": "Vào chơi", "yet": "Chưa có ứng dụng?", "install": "Cài đặt miễn phí", "after": "Cài xong, mở trò chơi là bạn ở ngay trong phòng.", "none": "Lời mời này không có mã phòng. Hãy nhờ bạn gửi lại.", "other": "Trò chơi dành cho điện thoại Android. Hãy mở liên kết ở đó."}, "zh": {"title": "來和我一起玩吧！", "code": "房間代碼", "join": "加入遊戲", "yet": "還沒有應用程式？", "install": "免費安裝", "after": "安裝後開啟遊戲，就會直接進入房間。", "none": "這個邀請沒有房間代碼。請朋友再傳一次。", "other": "這款遊戲適用於 Android 手機。請在那裡開啟連結。"}};
+  var lang = (navigator.languages || [navigator.language || 'en']).map(function (l) { return l.slice(0, 2).toLowerCase().replace('in', 'id') }).filter(function (l) { return TEXTS[l] })[0] || 'en';
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = TEXTS[lang][e.dataset.t] });
   // The code stands after the # sign, so it is never sent to this website.
   function show() {
-    var code = location.hash.slice(1).toUpperCase(), good = /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+    var code = location.hash.slice(1).toUpperCase(), good = /^[A-HJ-NP-Z2-9]{6}$/.test(code), app = 'com.swarnautilityapps.tambola';
     document.getElementById('room').hidden = !good; document.getElementById('none').hidden = good;
     if (!good) return;
     document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
-    document.getElementById('open').href = /Android/i.test(navigator.userAgent)
-      ? 'intent://join/' + code + '#Intent;scheme=tambola;package=com.swarnautilityapps.tambola;end'
-      : 'tambola://join/' + code;
+    // Google Play hands "room=…" to the app at its first start.
+    var store = 'https://play.google.com/store/apps/details?id=' + app + '&referrer=' + encodeURIComponent('utm_source=friend&room=' + code);
+    document.getElementById('join').href = 'intent://join/' + code + '#Intent;scheme=tambola;package=' + app + ';S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+    document.getElementById('install').href = store;
+    var android = /Android/i.test(navigator.userAgent);
+    document.getElementById('android').hidden = !android; document.getElementById('other').hidden = android;
   }
   addEventListener('hashchange', show); show();
 </script>
